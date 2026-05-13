@@ -1,0 +1,28 @@
+# GenAI Foundry v2 — base dependencies
+# Pinned to last-known-good versions. Loosen as needed when adding new modules.
+
+# Core Streamlit app
+streamlit>=1.35.0,<2.0
+plotly>=5.20.0
+pandas>=2.2.0
+numpy>=1.26.0
+
+# Token counting (Module 1: Cost Calculator)
+tiktoken>=0.7.0
+
+# LLM clients (Module 1: Live Demo)
+openai>=1.30.0
+anthropic>=0.30.0
+
+# MCP (Module 1: MCP Explorer)
+# Note: MCP Python SDK is evolving rapidly. Pin to a known-good version
+# and review before each course offering.
+mcp>=0.9.0
+
+# Utilities
+python-dotenv>=1.0.0
+requests>=2.31.0
+
+# ---- Module-specific extras get their own optional requirements files: ----
+# requirements-agents.txt    (CrewAI, LangChain — when those modules are built)
+# requirements-rag.txt       (FAISS, embeddings)

@@ -1,0 +1,14 @@
+[theme]
+# MIT-aligned palette to keep the demos visually consistent with the lecture deck.
+primaryColor = "#A91D37"          # MIT red — matches the title bars in the slides
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F5F5F5"
+textColor = "#1A1A1A"
+font = "sans serif"
+
+[server]
+headless = true
+runOnSave = true
+
+[browser]
+gatherUsageStats = false

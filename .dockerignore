@@ -1,0 +1,49 @@
+# Version control
+.git
+.gitignore
+
+# Python
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info
+.pytest_cache
+.mypy_cache
+.ruff_cache
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# IDE / editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment / secrets — NEVER bake into the image
+.env
+.env.local
+*.pem
+secrets/
+
+# Build / test artifacts
+build/
+dist/
+.coverage
+htmlcov/
+
+# Streamlit local cache
+.streamlit/secrets.toml
+
+# Slides and large binary docs not needed at runtime
+slides/
+*.pptx
+*.pdf
