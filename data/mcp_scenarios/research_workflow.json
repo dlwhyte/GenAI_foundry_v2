@@ -1,0 +1,123 @@
+{
+  "scenario": "research_assistant_workflow",
+  "description": "An agent helps the user find and summarize a document in their project folder. Demonstrates how MCP composes filesystem tools with reasoning.",
+  "user_request": "Find the Q3 board memo in my projects folder and give me the three key points.",
+  "steps": [
+    {
+      "step": 1,
+      "title": "Discover available tools",
+      "description": "The agent doesn't know what filesystem tools this server exposes. It asks first.",
+      "actor": "agent",
+      "direction": "agent_to_server",
+      "message": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "tools/list"
+      },
+      "server_response": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "result": {
+          "tools": [
+            {
+              "name": "fs_search",
+              "description": "Search file contents using full-text search. Returns matching files with snippets.",
+              "inputSchema": {
+                "type": "object",
+                "properties": {
+                  "query": {"type": "string"},
+                  "path": {"type": "string", "description": "Root path to search"},
+                  "max_results": {"type": "integer", "default": 10}
+                },
+                "required": ["query"]
+              }
+            },
+            {
+              "name": "fs_read",
+              "description": "Read the contents of a file.",
+              "inputSchema": {
+                "type": "object",
+                "properties": {
+                  "path": {"type": "string"}
+                },
+                "required": ["path"]
+              }
+            },
+            {
+              "name": "fs_list",
+              "description": "List files in a directory.",
+              "inputSchema": {
+                "type": "object",
+                "properties": {
+                  "path": {"type": "string"}
+                },
+                "required": ["path"]
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "step": 2,
+      "title": "Search for the document",
+      "description": "Rather than browsing folders, the agent uses full-text search — it picks the most efficient tool for the task.",
+      "actor": "agent",
+      "direction": "agent_to_server",
+      "message": {
+        "jsonrpc": "2.0",
+        "id": 2,
+        "method": "tools/call",
+        "params": {
+          "name": "fs_search",
+          "arguments": {
+            "query": "Q3 board memo",
+            "path": "/Users/dave/projects",
+            "max_results": 5
+          }
+        }
+      },
+      "server_response": {
+        "jsonrpc": "2.0",
+        "id": 2,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"matches\": [{\"path\": \"/Users/dave/projects/board/2026_Q3_memo.md\", \"snippet\": \"Q3 Board Memo — Strategic priorities for Q4 and beyond. Three areas require board attention...\", \"score\": 0.94}, {\"path\": \"/Users/dave/projects/finance/q3_review.xlsx\", \"snippet\": \"Q3 financial review attached for board pre-read.\", \"score\": 0.72}]}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "step": 3,
+      "title": "Read the full document",
+      "description": "The top hit looks right (high score, filename matches). The agent reads it in full.",
+      "actor": "agent",
+      "direction": "agent_to_server",
+      "message": {
+        "jsonrpc": "2.0",
+        "id": 3,
+        "method": "tools/call",
+        "params": {
+          "name": "fs_read",
+          "arguments": {"path": "/Users/dave/projects/board/2026_Q3_memo.md"}
+        }
+      },
+      "server_response": {
+        "jsonrpc": "2.0",
+        "id": 3,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "# Q3 Board Memo\n\n## Strategic priorities for Q4\n\n1. **Customer concentration risk** — Top 3 customers now represent 47% of revenue, up from 31% YoY. We need to broaden our base or accept higher volatility.\n\n2. **AI infrastructure investment** — Competitors have committed $200M+ to internal LLM platforms. Our $40M envelope may be insufficient to remain competitive in 2027.\n\n3. **Regulatory exposure (EU AI Act)** — Phase 2 enforcement begins Aug 2026. We have 90 days to complete the conformity assessment for our high-risk systems.\n\n[full memo continues for 8 more pages]"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "summary": "Three tool calls. The agent searched, evaluated relevance, read the winner, and now has everything it needs to summarize. The user never had to specify file paths — the agent figured it out."
+}

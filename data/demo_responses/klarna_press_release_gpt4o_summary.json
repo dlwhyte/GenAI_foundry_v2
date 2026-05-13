@@ -1,0 +1,13 @@
+{
+  "model": "gpt-4o",
+  "source_document": "klarna_press_release",
+  "prompt_type": "executive_summary_3_bullets",
+  "response_text": "**The headline numbers are dramatic.** In its first month live, Klarna's AI assistant handled 2.3M conversations \u2014 about two-thirds of all customer chats \u2014 doing work equivalent to 700 full-time agents. Average resolution time dropped from 11 minutes to under 2, repeat inquiries fell 25%, and Klarna projects $40M in 2024 profit improvement.\n\n**Scale was the differentiator.** The assistant runs in 23 markets, 24/7, across 35+ languages \u2014 a deployment footprint that would have required massive headcount and coordination to staff with humans. Customer satisfaction was reported as on par with human agents at launch.\n\n**The 2024 framing has aged poorly.** CEO Siemiatkowski's launch quote emphasized \"better experiences at better prices\" alongside societal caution. By May 2025, Klarna had partially reversed course, resuming human hiring after satisfaction declined in nuance-heavy segments \u2014 a useful reminder that day-30 metrics are not day-365 metrics.",
+  "input_tokens": 489,
+  "output_tokens": 168,
+  "input_cost_usd": 0.001223,
+  "output_cost_usd": 0.001680,
+  "total_cost_usd": 0.002903,
+  "latency_seconds": 3.8,
+  "recorded_date": "2026-05-13"
+}

@@ -1,0 +1,153 @@
+{
+  "scenario": "calendar_email_workflow",
+  "description": "An agent helps a user respond to a meeting request. It discovers available tools, checks the calendar, then drafts a reply email.",
+  "user_request": "Can you check if I'm free tomorrow at 2pm for a meeting with the Boeing team, and if so, draft a reply accepting?",
+  "steps": [
+    {
+      "step": 1,
+      "title": "Discover available tools",
+      "description": "The agent asks the MCP server 'what tools do you offer?' This is how it learns what's possible — without any hard-coded knowledge of the server's capabilities.",
+      "actor": "agent",
+      "direction": "agent_to_server",
+      "message": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "tools/list"
+      },
+      "server_response": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "result": {
+          "tools": [
+            {
+              "name": "calendar_check_availability",
+              "description": "Check if the user is free at a given date and time.",
+              "inputSchema": {
+                "type": "object",
+                "properties": {
+                  "start_time": {"type": "string", "format": "date-time"},
+                  "duration_minutes": {"type": "integer", "default": 30}
+                },
+                "required": ["start_time"]
+              }
+            },
+            {
+              "name": "email_draft",
+              "description": "Draft an email reply. Does not send.",
+              "inputSchema": {
+                "type": "object",
+                "properties": {
+                  "to": {"type": "string"},
+                  "subject": {"type": "string"},
+                  "body": {"type": "string"}
+                },
+                "required": ["to", "subject", "body"]
+              }
+            },
+            {
+              "name": "contact_lookup",
+              "description": "Look up email address by name.",
+              "inputSchema": {
+                "type": "object",
+                "properties": {"name": {"type": "string"}},
+                "required": ["name"]
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "step": 2,
+      "title": "Check calendar availability",
+      "description": "The agent reasons that it needs to verify availability first. It calls the calendar tool with the requested time.",
+      "actor": "agent",
+      "direction": "agent_to_server",
+      "message": {
+        "jsonrpc": "2.0",
+        "id": 2,
+        "method": "tools/call",
+        "params": {
+          "name": "calendar_check_availability",
+          "arguments": {
+            "start_time": "2026-05-14T14:00:00-04:00",
+            "duration_minutes": 60
+          }
+        }
+      },
+      "server_response": {
+        "jsonrpc": "2.0",
+        "id": 2,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"available\": true, \"conflicts\": [], \"checked_window\": \"2026-05-14T14:00 to 2026-05-14T15:00\"}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "step": 3,
+      "title": "Look up the recipient's email",
+      "description": "The agent has the response but needs the Boeing team's email address. It uses another tool to look it up.",
+      "actor": "agent",
+      "direction": "agent_to_server",
+      "message": {
+        "jsonrpc": "2.0",
+        "id": 3,
+        "method": "tools/call",
+        "params": {
+          "name": "contact_lookup",
+          "arguments": {"name": "Boeing team"}
+        }
+      },
+      "server_response": {
+        "jsonrpc": "2.0",
+        "id": 3,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"name\": \"Boeing partnership team\", \"email\": \"partnership@boeing.com\", \"confidence\": 0.92}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "step": 4,
+      "title": "Draft the reply",
+      "description": "Now the agent has everything it needs: availability confirmed, recipient resolved. It composes the email.",
+      "actor": "agent",
+      "direction": "agent_to_server",
+      "message": {
+        "jsonrpc": "2.0",
+        "id": 4,
+        "method": "tools/call",
+        "params": {
+          "name": "email_draft",
+          "arguments": {
+            "to": "partnership@boeing.com",
+            "subject": "Re: Meeting request — tomorrow 2pm",
+            "body": "Hi team,\n\nHappy to confirm tomorrow (May 14) at 2pm for an hour. I'll send a calendar invite shortly.\n\nLooking forward to it.\n\nDave"
+          }
+        }
+      },
+      "server_response": {
+        "jsonrpc": "2.0",
+        "id": 4,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"status\": \"drafted\", \"draft_id\": \"d_8721\", \"recipient\": \"partnership@boeing.com\", \"location\": \"Drafts folder\"}"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "summary": "Four tool calls. Four JSON-RPC messages. No custom integration code. The agent learned what was available from the MCP server, decided which tools to use and in what order, and completed a multi-step workflow autonomously."
+}

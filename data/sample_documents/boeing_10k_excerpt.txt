@@ -1,0 +1,52 @@
+Boeing 10-K Annual Report — Risk Factors (Excerpt)
+
+Source: The Boeing Company, Form 10-K filed with the U.S. Securities and Exchange
+Commission for fiscal year 2024.
+
+---
+
+Our business, financial condition, and results of operations are subject to
+various risks, including those described below, which could materially affect
+our business, financial condition, and results of operations. The risks
+described below are not the only risks we face. Additional risks and
+uncertainties not currently known to us or that we currently deem to be
+immaterial may also materially adversely affect our business, financial
+condition, or results of operations.
+
+We continue to face significant headwinds in our Commercial Airplanes business
+following the prolonged grounding of the 737 MAX, ongoing certification
+challenges for the 777X and 737 MAX 7 and MAX 10 variants, and supply chain
+disruptions that have constrained our ability to increase production rates.
+The January 2024 in-flight separation of a mid-cabin door plug on a 737 MAX 9
+aircraft operated by Alaska Airlines resulted in temporary grounding of the
+MAX 9 fleet, intensified regulatory scrutiny by the Federal Aviation
+Administration, the imposition of production rate caps, and a significant
+deterioration in our relationships with airline customers. The FAA has limited
+our 737 production to 38 aircraft per month and has required substantial
+changes to our quality management systems, inspection procedures, and supplier
+oversight processes before authorizing any rate increases. These restrictions,
+combined with the work stoppage by the International Association of Machinists
+and Aerospace Workers District 751 from September through November 2024,
+have materially reduced our deliveries, cash flow, and ability to meet
+contractual obligations to customers. We recorded charges of $5.0 billion
+related to the 777X, $2.6 billion related to the 767, and $400 million
+related to the KC-46A Tanker program during the third quarter of 2024,
+reflecting cost growth, schedule delays, and changes to our production
+assumptions. As of December 31, 2024, we had a contractual backlog of $521
+billion, reflecting strong underlying demand for our products, but our ability
+to convert this backlog into deliveries and cash receipts depends on our
+ability to stabilize production, restore customer confidence, navigate
+evolving regulatory requirements, and successfully complete the certification
+of new aircraft variants on timelines that are increasingly subject to
+uncertainty. A failure to address these challenges in a timely manner could
+result in further deterioration of our financial position, additional
+covenant pressures on our debt agreements, downgrades by credit rating
+agencies, and a sustained loss of market share to our principal competitor.
+
+We are also exposed to substantial risks from cybersecurity threats,
+geopolitical instability affecting our international operations and supply
+chains, the transition to lower-carbon technologies in commercial aviation,
+fluctuations in commodity prices and foreign currency exchange rates, and
+litigation arising from the 737 MAX accidents and the January 2024 incident.
+Any of these risks, individually or in combination, could have a material
+adverse effect on our business.

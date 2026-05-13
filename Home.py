@@ -105,7 +105,7 @@ modules = [
             "**Cost Calculator** — what does this actually cost at scale?",
             "**MCP Explorer** — how agents reach the tools where real work happens",
         ],
-        "status": "in_progress",
+        "status": "live",
     },
     {
         "num": 2,

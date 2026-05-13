@@ -1,0 +1,41 @@
+Klarna Press Release — AI Assistant Performance, First Month
+
+Source: Klarna, "Klarna AI assistant handles two-thirds of customer service
+chats in its first month," published February 27, 2024.
+
+---
+
+Klarna today announced that its AI assistant, powered by OpenAI, has been live
+globally for one month and is doing the equivalent work of 700 full-time
+agents. Available in the Klarna app, the assistant has had 2.3 million
+conversations, two-thirds of Klarna's customer service chats. It is doing the
+equivalent work of 700 full-time agents. It is on par with human agents in
+regard to customer satisfaction score. It is more accurate in errand
+resolution, leading to a 25 percent drop in repeat inquiries. Customers now
+resolve their errands in less than 2 minutes compared to 11 minutes
+previously. It is available in 23 markets, 24 hours a day, 7 days a week and
+communicates in more than 35 languages. It is estimated to drive a $40
+million USD in profit improvement to Klarna in 2024.
+
+"This AI breakthrough in customer interaction means superior experiences for
+our customers at better prices, more interesting challenges for our employees,
+and better returns for our investors," said Sebastian Siemiatkowski,
+co-founder and CEO of Klarna. "We are incredibly excited about this launch,
+but it also underscores the profound impact on society that AI will have. We
+want to reiterate our reflections regarding societal implications, and
+encourage decision-makers to consider these carefully and take measures to
+ensure a smooth transition."
+
+The AI assistant manages a range of tasks from refunds and returns to
+payment-related issues, cancellations, disputes, and invoice inquiries. It
+handles errands in all of Klarna's 23 markets, 24 hours a day, and in 35-plus
+languages. The integration with Klarna has been a collaborative effort with
+OpenAI since the early stages of ChatGPT's development. Klarna was one of
+ChatGPT's launch partners and the first to launch a ChatGPT plugin
+upon their release.
+
+[Note for course discussion: In May 2025, Klarna partially reversed this
+strategy, resuming human hiring after customer satisfaction declined in
+certain segments. CEO Siemiatkowski later acknowledged that "cost became too
+predominant" in the original deployment decision. The reversal is itself
+instructive — see the Module 1 lecture deck, slide 14.]

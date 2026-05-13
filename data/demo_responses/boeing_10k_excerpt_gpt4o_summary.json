@@ -1,0 +1,13 @@
+{
+  "model": "gpt-4o",
+  "source_document": "boeing_10k_excerpt",
+  "prompt_type": "executive_summary_3_bullets",
+  "response_text": "**Production constraints are the binding issue.** The 737 MAX 9 door-plug incident in January 2024 triggered FAA-imposed production caps (38 aircraft/month), heightened regulatory scrutiny, and a quality-system overhaul. Combined with the IAM 751 work stoppage (Sept\u2013Nov 2024), deliveries and cash flow are materially below plan despite a $521B backlog.\n\n**Q3 2024 charges totaled $8B across three programs.** Boeing took $5.0B on the 777X, $2.6B on the 767, and $400M on the KC-46A Tanker, reflecting schedule slips, cost growth, and revised production assumptions. The cumulative impact raises real questions about covenant compliance and credit-rating stability.\n\n**The risk is multi-dimensional, not just operational.** Cybersecurity, geopolitical exposure, the lower-carbon transition, FX volatility, and ongoing 737 MAX litigation each carry the potential to materially affect results. The 10-K language is unusually direct in flagging that these risks may compound rather than offset one another.",
+  "input_tokens": 612,
+  "output_tokens": 187,
+  "input_cost_usd": 0.001530,
+  "output_cost_usd": 0.001870,
+  "total_cost_usd": 0.003400,
+  "latency_seconds": 4.2,
+  "recorded_date": "2026-05-13"
+}
